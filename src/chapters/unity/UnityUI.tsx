@@ -173,7 +173,7 @@ export function UnityUI() {
             wrongs: [
               "Physics materials live on colliders.",
               "",
-              "A Rigidbody is for motion, not menus.",
+              "A Rigidbody is for motion.",
               "Loading scenes is SceneManager.",
             ],
           },
@@ -190,7 +190,7 @@ export function UnityUI() {
             wrongs: [
               "Private methods do not show in that list.",
               "",
-              "On Click is event wiring, not the physics loop.",
+              "On Click is event wiring.",
               "You still cache your own references in Start.",
             ],
           },
@@ -224,7 +224,7 @@ export function UnityUI() {
             wrongs: [
               "deltaTime does not care about method access.",
               "",
-              "Colliders are components, not method scopes.",
+              "Colliders are components.",
               "DontDestroyOnLoad is a SceneManager topic, and it is a call you write.",
             ],
           },

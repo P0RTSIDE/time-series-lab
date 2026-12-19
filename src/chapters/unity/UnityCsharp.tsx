@@ -193,7 +193,7 @@ export function UnityCsharp() {
             answer: 1,
             why: "A bool is a fork. True takes the first block. False takes else.",
             wrongs: [
-              "if/else is a choice, not a stack of both.",
+              "if/else is a choice.",
               "",
               "The if is tested first. else is the fallback.",
               "The bool is the whole point of the test.",

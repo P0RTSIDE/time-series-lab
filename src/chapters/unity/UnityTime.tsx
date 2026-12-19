@@ -158,7 +158,7 @@ export function UnityTime() {
               "Scene names are strings you pass to LoadScene.",
               "",
               "deltaTime does not lock input. It scales a step.",
-              "Mass lives on a Rigidbody, not on Time.",
+              "Mass lives on a Rigidbody.",
             ],
           },
           {
@@ -175,7 +175,7 @@ export function UnityTime() {
               "Forces belong in FixedUpdate so the physics clock owns them.",
               "",
               "Art is an asset. Update is a runtime loop.",
-              "Prefabs are saved in the editor, not inside Update.",
+              "Prefabs are saved in the editor.",
             ],
           },
           {

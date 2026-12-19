@@ -100,7 +100,7 @@ export function Unity() {
             "    }",
             "}",
           ]}
-          does="Each picture, read the left-right stick or keys, and slide the object. Multiply by the frame duration so speed stays in units per second, not units per frame."
+          does="Each picture, read the left-right stick or keys, and slide the object. Multiply by the frame duration so speed stays in units per second."
         />
         <TermList
           items={[
@@ -138,13 +138,13 @@ export function Unity() {
 
       <Callout title="Week-one traps" tone="warn">
         Forgetting to attach the script. Moving a Rigidbody in Update and
-        watching jitter. Using GetComponent every frame instead of once in
-        Start. Hard-coding Input strings that do not match the Input map.
+        watching jitter. Using GetComponent every frame in Update.
+        Hard-coding Input strings that do not match the Input map.
       </Callout>
 
       <Lab
         title="What this object can do"
-        explain="The chart is position over time, not a picture of the 3D scene. Left to right is frames. Up means the object has moved farther along its path. The smooth hump is one move cycle. Turn off the mover script and the line goes flat because nothing is driving the object. Turn on FixedUpdate and the curve looks chunkier, like physics ticks instead of every display frame."
+        explain="The chart is position over time. Left to right is frames. Up means the object has moved farther along its path. The smooth hump is one move cycle. Turn off the mover script and the line goes flat because nothing is driving the object. Turn on FixedUpdate and the curve looks chunkier, like physics ticks."
         controls={
           <>
             <label className="check">
@@ -241,7 +241,7 @@ export function Unity() {
             prompt: "Time.deltaTime is there so that:",
             choices: [
               "Physics never runs.",
-              "Motion is in units per second, not units per frame.",
+              "Motion is in units per second.",
               "Input is disabled.",
               "Prefabs cannot be instantiated.",
             ],

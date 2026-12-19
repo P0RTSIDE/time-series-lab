@@ -215,8 +215,8 @@ export function GodotInstances() {
 
       <TryThis
         items={[
-          "Spawn a worth-5 coin and a worth-1 coin. Walk into each. Score jumps by that copy, not by the slider.",
-          "Switch to slime.tscn, spawn one, walk into it. Stings go up. That is a different packed scene, not a recolored coin.",
+          "Spawn a worth-5 coin and a worth-1 coin. Walk into each. Score jumps by that copy.",
+          "Switch to slime.tscn, spawn one, walk into it. Stings go up. That is a different packed scene.",
           "Turn add_child off, click twice, and walk through that spot. Nothing happens until you parent the orphans.",
           "Jump still leaves the floor and comes back down. A coin you clicked up high is only collected if you reach it.",
         ]}
@@ -239,7 +239,7 @@ export function GodotInstances() {
               "The live node appears after instantiate and add_child.",
               "",
               "Signals are events. preload is a resource lookup.",
-              "The Input Map binds actions, not scenes.",
+              "The Input Map binds actions.",
             ],
           },
           {

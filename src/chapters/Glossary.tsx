@@ -61,7 +61,7 @@ const TERMS: { term: string; def: string; math?: string }[] = [
   },
   {
     term: "Stationarity",
-    def: "In the weak sense used here: stable mean, stable variance, and an ACF that depends only on lag, not on calendar time.",
+    def: "In the weak sense used here: stable mean, stable variance, and an ACF that depends only on lag.",
   },
   {
     term: "Transfer function",
@@ -93,7 +93,7 @@ const TERMS: { term: string; def: string; math?: string }[] = [
   },
   {
     term: "Signal",
-    def: "A Godot event a node can emit (pressed, timeout). Other nodes connect a function instead of polling every frame.",
+    def: "A Godot event a node can emit (pressed, timeout). Other nodes connect a function and wait for the event.",
   },
   {
     term: "Prefab",

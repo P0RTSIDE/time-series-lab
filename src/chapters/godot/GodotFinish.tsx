@@ -156,7 +156,7 @@ export function GodotFinish() {
 
       <Lab
         title="Lunge, clip, and a sound that can restart"
-        explain="Walk and jump are still here. Attack eases P forward from wherever you are standing, then back. That slide is the tween. The word on P is the animation clip: idle, then lunge, then return. The ring is the hit sound. Play sound while the ring is still up and it jumps back to full size, which is play() restarting a sound that was already playing. Turn the tween off and the same attack snaps instead of easing. You can still walk during the swing. A second Attack is ignored until the tween finishes."
+        explain="Walk and jump are still here. Attack eases P forward from wherever you are standing, then back. That slide is the tween. The word on P is the animation clip: idle, then lunge, then return. The ring is the hit sound. Play sound while the ring is still up and it jumps back to full size, which is play() restarting a sound that was already playing. Turn the tween off and the same attack snaps. You can still walk during the swing. A second Attack is ignored until the tween finishes."
         controls={
           <>
             <Slider label="Tween length" value={ms} min={180} max={900} step={20} onChange={setMs} />
@@ -232,7 +232,7 @@ export function GodotFinish() {
       <TryThis
         items={[
           "Walk closer, then Attack with everything on. P eases forward from that spot, the clip name changes, the ring fades, then P eases back. Jump still lands on the floor.",
-          "Turn the tween off and attack again. P snaps to the enemy instead of sliding.",
+          "Turn the tween off and attack again. P snaps to the enemy.",
           "Attack, then press Play sound before the ring is gone. Sound restarts goes up and the ring pops back to full size.",
         ]}
       />
@@ -303,8 +303,8 @@ export function GodotFinish() {
             why: "Tint the sprite, then restore. Cheap, readable, and it matches the lunge.",
             wrongs: [
               "",
-              "One Game singleton is enough. A swing is not a new global.",
-              "Reloading the room is not a flash. It would reset state.",
+              "One Game singleton is enough. A swing uses the existing Game state.",
+              "Reloading the room would reset state.",
               "Input bindings stay. Polish does not erase actions.",
             ],
           },

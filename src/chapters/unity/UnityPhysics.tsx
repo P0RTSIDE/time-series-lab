@@ -200,7 +200,7 @@ export function UnityPhysics() {
               "The audio listener.",
             ],
             answer: 1,
-            why: "You can see a mesh and still have no collider. Hits use the collider, not the picture.",
+            why: "You can see a mesh and still have no collider. Hits use the collider.",
             wrongs: [
               "A mesh is for drawing. You can hide a collider or use a simpler shape.",
               "",
@@ -239,7 +239,7 @@ export function UnityPhysics() {
               "Floors should have colliders. The move style is the issue.",
               "",
               "GetAxis is still a float.",
-              "This is about motion, not color.",
+              "This is about motion.",
             ],
           },
         ]}

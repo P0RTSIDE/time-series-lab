@@ -56,7 +56,7 @@ export function Godot() {
       </Takeaway>
 
       <section className="prose">
-        <h2>Nodes, not GameObjects</h2>
+        <h2>Nodes</h2>
         <p>
           Unity hangs components on an empty object. Godot makes the type the
           node itself: a Sprite2D is a node, a CharacterBody2D is a node, a
@@ -180,7 +180,7 @@ export function Godot() {
                 checked={useSignals}
                 onChange={(e) => setUseSignals(e.target.checked)}
               />
-              Jump from a signal (not a hold)
+              Jump from a signal
             </label>
             <Slider
               label="Move speed"
@@ -227,7 +227,7 @@ export function Godot() {
         items={[
           "Fire jump with a body. The arc is gravity plus one upward kick.",
           "Uncheck the body. Velocity has nowhere to go.",
-          "Signal vs poll: a jump should be a press, not a hold. That is why buttons emit a signal.",
+          "Signal vs poll: a jump should be a press. That is why buttons emit a signal.",
         ]}
       />
 
@@ -276,7 +276,7 @@ export function Godot() {
               "You are writing only shaders.",
             ],
             answer: 1,
-            why: "Pressed, timeout, body_entered are events. Connect them instead of polling.",
+            why: "Pressed, timeout, body_entered are events. Connect them and wait for the event.",
           },
         ]}
       />

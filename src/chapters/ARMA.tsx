@@ -38,7 +38,7 @@ export function ARMA() {
     <Chapter
       kicker="Chapter 05"
       title="Autoregressive moving average models"
-      lede="An MA is a short echo of the last shock. Mix it with AR and both plots fade instead of cutting off."
+      lede="An MA is a short echo of the last shock. Mix it with AR and both plots fade."
     >
       <Takeaway>
         Pure MA: ACF dies after q. Pure AR: PACF dies after p. Mixed: both linger.
@@ -86,7 +86,7 @@ export function ARMA() {
 
       <Callout title="Cancellation" tone="note">
         phi almost equal to minus theta is nearly white noise. Extra parameters
-        that cancel are a costume, not a better model.
+        that cancel are a costume.
       </Callout>
 
       <Lab

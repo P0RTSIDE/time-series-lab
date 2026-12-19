@@ -96,7 +96,7 @@ export function UnityPrefabs() {
 
       <Callout title="Empty slot" tone="warn">
         If shotPrefab is none, Instantiate has nothing to copy. The field must
-        point at a prefab, not an empty hole.
+        point at a prefab.
       </Callout>
 
       <Lab
@@ -179,7 +179,7 @@ export function UnityPrefabs() {
             answer: 1,
             why: "The asset stays in the Project. The copy is the one that moves and collides.",
             wrongs: [
-              "The source prefab remains. You are cloning, not deleting.",
+              "The source prefab remains. You are cloning.",
               "",
               "The Inspector still works.",
               "You stay in the same project and usually the same scene.",
@@ -215,7 +215,7 @@ export function UnityPrefabs() {
             wrongs: [
               "A one-off you placed can stay in the scene. No need to spawn it.",
               "",
-              "Gravity is a physics setting, not a prefab job.",
+              "Gravity is a physics setting.",
               "Scene names are unrelated to spawning copies.",
             ],
           },

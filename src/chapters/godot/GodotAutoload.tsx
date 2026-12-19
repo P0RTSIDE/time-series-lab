@@ -142,18 +142,18 @@ export function GodotAutoload() {
             "func _go_other() -> void:",
             "    get_tree().change_scene_to_file(\"yard.tscn\")",
           ]}
-          does="Show the shared count, grab a coin into Game, then swap rooms. Game.gd is an Autoload with var coins: int = 0. The hall tree is gone. The integer is not."
+          does="Show the shared count, grab a coin into Game, then swap rooms. Game.gd is an Autoload with var coins: int = 0. The hall tree is gone. The integer stays."
         />
       </section>
 
       <Callout title="Week-one trap" tone="warn">
         A score on the room root looks fine until the next scene. If the number
-        must survive a door, it belongs on Game, not on the hall.
+        must survive a door, it belongs on Game.
       </Callout>
 
       <Lab
         title="What dies with the room, what does not"
-        explain="Walk and jump still work. The Game chip stays on screen when you change rooms. That is the Autoload. The room score is a variable on the room itself, so the door sets it back to zero even though Game.coins does not. Walk into a coin or click it. Coins are in the group coins. Free group removes every coin still in this room and does not touch Game. Taken coins stay gone when you come back, because those nodes were freed, not because the Autoload forgot them."
+        explain="Walk and jump still work. The Game chip stays on screen when you change rooms. That is the Autoload. The room score is a variable on the room itself, so the door sets it back to zero even though Game.coins does not. Walk into a coin or click it. Coins are in the group coins. Free group removes every coin still in this room and does not touch Game. Taken coins stay gone when you come back, because those nodes were freed."
         controls={
           <>
             <Pad
@@ -262,9 +262,9 @@ export function GodotAutoload() {
             answer: 1,
             why: "The hall is gone. Anything you still need must live on Game or in a file.",
             wrongs: [
-              "It is a swap, not a stack of both rooms.",
+              "It is a swap.",
               "",
-              "The whole room tree goes, not just the view.",
+              "The whole room tree goes.",
               "Action names stay. Only the scene nodes are replaced.",
             ],
           },
@@ -298,7 +298,7 @@ export function GodotAutoload() {
             wrongs: [
               "Only Autoload (or a save) keeps a number across a scene swap.",
               "",
-              "You register Autoload in project settings. A room var is not that.",
+              "You register Autoload in project settings. A room var lives on the room.",
               "The scene still changes. You just lose the number.",
             ],
           },

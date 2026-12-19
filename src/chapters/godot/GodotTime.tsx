@@ -138,7 +138,7 @@ export function GodotTime() {
               "Scene names are strings you pass to change_scene_to_file.",
               "",
               "delta does not lock input. It scales a step.",
-              "Mass is a physics property, not the frame gap.",
+              "Mass is a physics property.",
             ],
           },
           {

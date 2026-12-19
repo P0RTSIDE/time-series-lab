@@ -60,7 +60,7 @@ export function Regression() {
         <h2>A line, plus sticky errors</h2>
         <Formula
           expr="Y_t=\beta_0+\beta_1 X_t+\varepsilon_t,\quad \varepsilon_t=\phi\varepsilon_{t-1}+a_t"
-          plain="Mean is still a line. Errors are AR(1). The slope can be fine. The textbook SE is not."
+          plain="Mean is still a line. Errors are AR(1). The slope can be fine. The textbook SE needs a correction."
         />
         <Formula
           expr="\frac{1+\phi}{1-\phi}"

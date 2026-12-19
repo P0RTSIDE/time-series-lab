@@ -177,7 +177,7 @@ export function Spectral() {
         />
         <p className="chart-caption">
           The dashed overlay is an AR(1) spectral shape, scaled to the same total
-          mass. It is a comparison curve, not a fit to this two-cycle series.
+          mass. It is a comparison curve.
         </p>
       </Lab>
 
@@ -185,7 +185,7 @@ export function Spectral() {
         items={[
           "Drop the noise. Peaks should sit near your two periods.",
           "Raise noise, then raise smoothing. Spikes drown, then a shape returns.",
-          "Off-grid periods leak a little. That is the discrete record, not a broken idea.",
+          "Off-grid periods leak a little. That is the discrete record.",
         ]}
       />
 

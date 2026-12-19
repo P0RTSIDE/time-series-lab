@@ -74,19 +74,18 @@ export function Relationships() {
           bars. Dashed guide lines at about <M expr="\pm 1.96/\sqrt{n}" /> are a
           rough “this could be chance” fence for white noise. A bar that pokes
           through is worth a look. A whole run of bars that decay slowly is
-          leftover persistence, not one lucky spike.
+          leftover persistence.
         </p>
 
         <h2>CCF: the same idea, two series</h2>
         <p>
           CCF stands for cross-correlation function. It is the ACF’s cousin:
-          instead of lining a series up with itself, you line X up with Y after
-          a shift. You still get a number between minus 1 and 1 at every lag.
+          you line X up with Y after a shift. You still get a number between minus 1 and 1 at every lag.
           The plot is the same stem style, but now the lag can be negative.
         </p>
         <Formula
           expr="\rho_{XY}(h)=\mathrm{Corr}(X_t, Y_{t+h})"
-          plain="h is how far Y sits after X. The sign of h is the direction of the delay, not ‘good’ or ‘bad’."
+          plain="h is how far Y sits after X. The sign of h is the direction of the delay."
         />
         <TermList
           items={[
@@ -116,7 +115,7 @@ export function Relationships() {
           look related even when there is no real delay.
         </p>
 
-        <h2>A shared climb is not a link</h2>
+        <h2>A shared climb can be a clock</h2>
         <Compare
           leftTitle="Looks related"
           left="Two series both drift up. A scatter of Y vs X looks tight. The CCF is loud at many lags."
@@ -211,7 +210,7 @@ export function Relationships() {
         items={[
           "Turn trend up and the lag link down. Both climb, but the CCF smears.",
           "Turn trend down and the lag link up. A spike appears near your delay.",
-          "That spike is a link through time, not just a shared climb.",
+          "That spike is a link through time.",
         ]}
       />
 

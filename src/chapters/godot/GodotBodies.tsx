@@ -187,7 +187,7 @@ export function GodotBodies() {
               "You exported a bool named floor.",
             ],
             answer: 1,
-            why: "The flag is a result of the slide, not a guess. Gate jump on it.",
+            why: "The flag is a result of the slide. Gate jump on it.",
             wrongs: [
               "Zeroing y does not mean you landed. The slide reports the floor.",
               "",
@@ -208,7 +208,7 @@ export function GodotBodies() {
             wrongs: [
               "Labels do not fall. Gravity is a body concern.",
               "",
-              "delta is the physics step length, not zero.",
+              "delta is the physics step length.",
               "Signals connect in _ready. Gravity is unrelated.",
             ],
           },

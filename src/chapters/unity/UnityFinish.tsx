@@ -109,7 +109,7 @@ export function UnityFinish() {
 
       <Callout title="Wait is local" tone="note">
         WaitForSeconds pauses that coroutine. The rest of the game keeps
-        running. That is the point: a flash, not a freeze.
+        running. That is the point: a flash.
       </Callout>
 
       <Lab
@@ -233,9 +233,9 @@ export function UnityFinish() {
               "The only way to read Horizontal.",
             ],
             answer: 1,
-            why: "Set a bright color, wait, restore. That is polish, not a level load.",
+            why: "Set a bright color, wait, restore. That is polish.",
             wrongs: [
-              "A flash is not a scene swap.",
+              "A flash keeps the same scene.",
               "",
               "Colliders still handle hits. Flash is feedback.",
               "Input is still GetAxis or GetButtonDown.",

@@ -97,9 +97,9 @@ export function Univariate() {
         </p>
       </section>
 
-      <Callout title="White is about memory, not size" tone="note">
+      <Callout title="White is about memory" tone="note">
         A wild, jagged series can be white. A calm series can be highly
-        autocorrelated. The claim is “uncorrelated over time,” not “small.”
+        autocorrelated. The claim is “uncorrelated over time.”
       </Callout>
 
       <Lab
@@ -208,13 +208,13 @@ export function Univariate() {
               "A period of exactly 12.",
             ],
             answer: 2,
-            why: "Whiteness is about lack of time dependence, not about the series looking quiet.",
+            why: "Whiteness is about lack of time dependence.",
           },
           {
             prompt: "Why fit trend and season before modeling ε_t as ARMA?",
             choices: [
               "ARMA models cannot be estimated otherwise.",
-              "So the correlation model is not forced to invent a fake cycle or wander to chase a mean that a simpler term could take.",
+              "So the correlation model can describe leftover dependence after trend and season are removed.",
               "Trend terms cancel the periodogram.",
               "Seasonality makes least squares biased in every case.",
             ],

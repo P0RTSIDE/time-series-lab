@@ -167,7 +167,7 @@ export function AR() {
             prompt: "For a stationary AR(1), the ACF equals:",
             choices: ["phi at every lag", "phi to the power |h|", "zero after lag 1", "1/(1-phi^2) at every lag"],
             answer: 1,
-            why: "rho(h) = phi^{|h|}. The variance formula sigma^2/(1-phi^2) is not the ACF.",
+            why: "rho(h) = phi^{|h|}. The variance formula sigma^2/(1-phi^2) describes spread.",
           },
           {
             prompt: "A telltale PACF pattern for AR(p) is:",
@@ -184,7 +184,7 @@ export function AR() {
             prompt: "Stationarity of AR(1) requires:",
             choices: ["phi greater than 0", "|phi| less than 1", "phi equal to 1", "A seasonal period of 12"],
             answer: 1,
-            why: "Roots outside the unit circle reduce to |phi| < 1 in the AR(1) case. phi = 1 is a random walk, not a stationary AR.",
+            why: "Roots outside the unit circle reduce to |phi| < 1 in the AR(1) case. phi = 1 is a random walk.",
           },
           {
             prompt: "Partial autocorrelation at lag 3 is:",

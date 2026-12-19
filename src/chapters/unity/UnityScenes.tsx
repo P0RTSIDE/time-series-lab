@@ -235,7 +235,7 @@ export function UnityScenes() {
             answer: 1,
             why: "Each scene might include a GameState. Only the first one should survive.",
             wrongs: [
-              "The check is about copies, not frame rate.",
+              "The check is about copies.",
               "",
               "Method access is unrelated.",
               "Physics components are unrelated.",

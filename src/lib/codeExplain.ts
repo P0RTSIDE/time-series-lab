@@ -63,7 +63,7 @@ export function explainCodeLine(line: string, lang: string): string {
       return "Same as GetAxis, but with no smoothing. You get a hard -1, 0, or 1.";
     }
     if (/Input\.GetButtonDown/.test(raw)) {
-      return "True only on the first frame the button is pressed. Good for jump or fire, not for holding.";
+      return "True only on the first frame the button is pressed. Good for jump or fire.";
     }
     if (/Input\.GetButton\b/.test(raw)) {
       return "True every frame the button stays down. Good for hold-to-run.";
@@ -78,7 +78,7 @@ export function explainCodeLine(line: string, lang: string): string {
       return "Seconds between physics steps. Use this inside FixedUpdate the same way you use deltaTime in Update.";
     }
     if (/transform\.Translate/.test(raw)) {
-      return "Moves the Transform by that offset. You are writing the new pose yourself, not asking physics to do it.";
+      return "Moves the Transform by that offset. You are writing the new pose yourself.";
     }
     if (/transform\.position/.test(raw)) {
       return "The object's world position. Reading it tells you where you are. Assigning it teleports the object.";
@@ -150,7 +150,7 @@ export function explainCodeLine(line: string, lang: string): string {
       return "Reads two Input Map actions as a float from -1 to 1. Often left and right, or up and down.";
     }
     if (/Input\.is_action_just_pressed/.test(raw)) {
-      return "True only on the frame the action starts. Use it for jump or a single press, not a hold.";
+      return "True only on the frame the action starts. Use it for jump or a single press.";
     }
     if (/Input\.is_action_pressed/.test(raw)) {
       return "True every frame the action stays down. Good for hold-to-run.";

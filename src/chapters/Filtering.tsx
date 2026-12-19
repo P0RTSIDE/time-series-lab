@@ -108,7 +108,7 @@ export function Filtering() {
         </Cards>
       </section>
 
-      <Callout title="Pretty is not a model" tone="tip">
+      <Callout title="A smooth curve is display" tone="tip">
         Differencing prepares an ARMA. Smoothing is often just display. Do not
         confuse a smooth curve with a fitted stochastic model.
       </Callout>
@@ -236,7 +236,7 @@ export function Filtering() {
             choices: [
               "Can be computed at the last live observation with no delay.",
               "Has less phase lag in the middle of the sample, but needs future values.",
-              "Is not a linear filter.",
+              "Fails the linear-filter test.",
               "Always has gain 2 at every frequency.",
             ],
             answer: 1,

@@ -61,7 +61,7 @@ export function GodotScript() {
             },
             {
               term: "@export",
-              text: "Shows the variable in the Inspector. Change speed on the node, not in the script.",
+              text: "Shows the variable in the Inspector. Change speed on the node.",
             },
             {
               term: "$Child",
@@ -146,7 +146,7 @@ export function GodotScript() {
             wrongs: [
               "A script always sits on a node of the type it extends.",
               "",
-              "Children are a tree question, not an extends question.",
+              "Children are a tree question.",
               "extends does not touch signals.",
             ],
           },
@@ -178,7 +178,7 @@ export function GodotScript() {
             answer: 1,
             why: "The dollar path walks from the node that owns the script. The name must match.",
             wrongs: [
-              "It is a named child, not a search of every sprite.",
+              "It is a named child.",
               "",
               "The scene file is the packed tree. $ is a live child lookup.",
               "Colors are Color(...) or a Color export.",
@@ -196,9 +196,9 @@ export function GodotScript() {
             why: "A type is a promise. The editor flags a bad assignment before you play.",
             wrongs: [
               "",
-              "The variable is still in scope for the script. Type is not privacy.",
+              "The variable is still in scope for the script. Type is a check.",
               "_process still runs. Types do not cancel callbacks.",
-              "The node type comes from extends, not from one variable.",
+              "The node type comes from extends.",
             ],
           },
         ]}

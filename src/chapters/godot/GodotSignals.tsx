@@ -95,7 +95,7 @@ export function GodotSignals() {
     >
       <Takeaway>
         Connect pressed and timeout in _ready. A signal fires once per event.
-        A hold is not a press. Score on pressed, not on every timer tick.
+        A hold is a different input. Score on pressed.
       </Takeaway>
 
       <section className="prose">
@@ -108,7 +108,7 @@ export function GodotSignals() {
           items={[
             {
               term: "pressed",
-              text: "The Button signal. Fires once when the click or confirm starts, not while held.",
+              text: "The Button signal. Fires once when the click or confirm starts.",
             },
             {
               term: "timeout",
@@ -268,7 +268,7 @@ export function GodotSignals() {
               "_ready runs every frame, so the link stays fresh.",
               "The child exists once, and one connection is enough.",
               "Signals only work before the node is in the tree.",
-              "pressed is not a signal.",
+              "pressed is the wrong name for this signal.",
             ],
             answer: 1,
             why: "Children are alive in _ready. One connect, then every later press calls you.",
@@ -280,7 +280,7 @@ export function GodotSignals() {
             ],
           },
           {
-            prompt: "A score button should use pressed, not a hold poll, because:",
+            prompt: "A score button should use pressed because:",
             choices: [
               "Signals cannot add numbers.",
               "pressed fires once per click, so one tap is one point.",
@@ -309,7 +309,7 @@ export function GodotSignals() {
             wrongs: [
               "",
               "Axes are Input. A timeout is a clock event.",
-              "Saving a scene is an editor act, not a signal.",
+              "Saving a scene is an editor act.",
               "Gravity is velocity on a body, each physics tick.",
             ],
           },

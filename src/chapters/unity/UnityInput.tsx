@@ -52,7 +52,7 @@ export function UnityInput() {
     >
       <Takeaway>
         Input.GetAxis reads a named stick or key pair as a number, usually
-        from -1 to 1. GetButtonDown is true only on the press, not the hold.
+        from -1 to 1. GetButtonDown is true only on the press.
       </Takeaway>
 
       <section className="prose">
@@ -73,7 +73,7 @@ export function UnityInput() {
             },
             {
               term: "GetButtonDown(\"Jump\")",
-              text: "True on the first frame of the press. Good for a hop, not a hold.",
+              text: "True on the first frame of the press. Good for a hop.",
             },
             {
               term: "GetButton",
@@ -115,7 +115,7 @@ export function UnityInput() {
 
       <Lab
         title="Keys, pad, and the axis number"
-        explain="The square is the player. Arrows or the pad write an axis from -1 to 1 and slide it. Jump is a one-frame press, so it hops once, not forever while you hold."
+        explain="The square is the player. Arrows or the pad write an axis from -1 to 1 and slide it. Jump is a one-frame press, so it hops once."
         controls={
           <>
             <Pad
@@ -138,7 +138,7 @@ export function UnityInput() {
       >
         <Playfield
           actors={[{ id: "p", x, y, w: 28, h: 28, color: "#e8b07a", label: "P" }]}
-          caption="Arrows or WASD move. Space or Jump is GetButtonDown: one hop, not a hold."
+          caption="Arrows or WASD move. Space or Jump is GetButtonDown: one hop."
         />
       </Lab>
 
@@ -146,7 +146,7 @@ export function UnityInput() {
         items={[
           "Hold the idea of GetAxis: tap Left and read Horizontal. It should sit at -1.",
           "Press Release. The axis returns to 0, like a stick snapping back.",
-          "Tap Jump twice. Each tap is a new GetButtonDown, not one long true.",
+          "Tap Jump twice. Each tap is a new GetButtonDown.",
         ]}
       />
 
@@ -167,7 +167,7 @@ export function UnityInput() {
               "Scene names are strings for LoadScene.",
               "",
               "Prefabs are objects you spawn. An axis is just a number.",
-              "That one-frame trick is GetButtonDown, not GetAxis.",
+              "That one-frame trick is GetButtonDown.",
             ],
           },
           {
@@ -179,7 +179,7 @@ export function UnityInput() {
               "You are loading art.",
             ],
             answer: 1,
-            why: "A jump or a fire should happen once per press. Down is the edge, not the hold.",
+            why: "A jump or a fire should happen once per press. Down is the edge.",
             wrongs: [
               "That hold is GetButton, or GetAxis staying off zero.",
               "",
@@ -200,7 +200,7 @@ export function UnityInput() {
             wrongs: [
               "",
               "A mesh does not feed input.",
-              "timeScale is a number, and it is not the usual cause of a dead axis.",
+              "timeScale is a number. A dead axis usually comes from a name mismatch.",
               "The script must sit on a live object, but a wrong name is the first check.",
             ],
           },
@@ -215,10 +215,10 @@ export function UnityInput() {
             answer: 1,
             why: "Horizontal and Vertical ship with Unity. Jump and Fire1 do too.",
             wrongs: [
-              "Strafe is not a built-in name.",
+              "Strafe is a custom action name.",
               "",
               "MoveX is a name you would add yourself.",
-              "WASD are keys bound to Horizontal and Vertical, not the axis name.",
+              "WASD are keys bound to Horizontal and Vertical.",
             ],
           },
         ]}

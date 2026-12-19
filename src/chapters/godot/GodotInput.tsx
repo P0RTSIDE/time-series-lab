@@ -90,7 +90,7 @@ export function GodotInput() {
         />
         <ScriptBlock
           lang="GDScript"
-          label="Actions, not raw keys"
+          label="Actions"
           lines={[
             "extends CharacterBody2D",
             "",
@@ -117,7 +117,7 @@ export function GodotInput() {
 
       <Lab
         title="Pad, keys, and action state"
-        explain="The body is your CharacterBody2D stand-in. Pad and keys set action state. Jump is just_pressed: one hop, not a hold."
+        explain="The body is your CharacterBody2D stand-in. Pad and keys set action state. Jump is just_pressed: one hop."
         controls={
           <>
             <Pad onLeft={left} onRight={right} onAction={jump} actionLabel="Jump" />
@@ -138,7 +138,7 @@ export function GodotInput() {
         items={[
           "Tap Left and Right. get_axis should flip between minus one and one.",
           "Press Jump once. The body hops, then the action returns to none.",
-          "Hold Jump in your head: just_pressed would not keep adding hops. A hold is pressed, not just_pressed.",
+          "Hold Jump in your head: just_pressed would not keep adding hops. A hold is pressed.",
         ]}
       />
 
@@ -156,7 +156,7 @@ export function GodotInput() {
             answer: 1,
             why: "One number for a stick or two keys. Multiply it by speed for velocity.x.",
             wrongs: [
-              "Scene paths are strings for loading, not for sticks.",
+              "Scene paths are strings for loading.",
               "",
               "Color is modulate or an export. Axis is motion.",
               "That one-frame flag is is_action_just_pressed.",
@@ -176,7 +176,7 @@ export function GodotInput() {
               "Repeating while held is is_action_pressed. That would rocket you up.",
               "",
               "It reads the same action names as get_axis.",
-              "Read input in _physics_process or _process, not only once at start.",
+              "Read input in _physics_process or _process.",
             ],
           },
           {
@@ -209,7 +209,7 @@ export function GodotInput() {
             wrongs: [
               "Confirm and jump want just_pressed so they do not stutter.",
               "",
-              "A Button uses the pressed signal, not the Input Map poll.",
+              "A Button uses the pressed signal.",
               "_ready still runs once. Input helpers do not restart it.",
             ],
           },

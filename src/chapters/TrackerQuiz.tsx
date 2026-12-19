@@ -20,9 +20,9 @@ const product: QuizQuestion[] = [
       "The exact audience that never saw a story.",
     ],
     1,
-    "The site tracks coverage asymmetry. A blindspot is a gap in attention, not a verdict on truth or on an outlet's reputation.",
+    "The site tracks coverage asymmetry. A blindspot is a gap in attention.",
     [
-      "Outlet ratings are an input. The charts describe coverage, not a trust ranking.",
+      "Outlet ratings are an input. The charts describe coverage.",
       "",
       "The analyzer estimates framing. It does not check facts.",
       "There is no reader panel. Volume is article counts at selected domains.",
@@ -41,15 +41,15 @@ const product: QuizQuestion[] = [
     [
       "That pattern is a left-side blindspot: the left is the quiet side.",
       "",
-      "Absent is a separate label for a week that was not a major story.",
-      "Center volume is counted in totals, not used to name the blindspot.",
+      "Absent is a separate label for a quiet week.",
+      "Center volume is counted in totals.",
     ],
   ),
   q(
     "Why avoid calling a blindspot proof that one side hid a story?",
     [
       "The charts have no numbers.",
-      "Counts are keyword hits at rated domains. They are not a curated list of the same event, and they are not motive.",
+      "Counts are keyword hits at rated domains.",
       "The site only has sample data.",
       "Left and right are the same outlets.",
     ],
@@ -71,7 +71,7 @@ const product: QuizQuestion[] = [
       "Center outlets decide which side is wrong.",
     ],
     2,
-    "The presentation is symmetric. The goal is to make a gap visible, not to rank a narrative.",
+    "The presentation is symmetric. The goal is to make a gap visible.",
     [
       "A left-side blindspot is the mirror case, and it is included.",
       "A right-side blindspot is included the same way.",
@@ -93,7 +93,7 @@ const architecture: QuizQuestion[] = [
     1,
     "Pages and charts are a Next.js app. The article analyzer is the one route that runs on the server at request time.",
     [
-      "Coverage is collected with Node scripts, not a Python service.",
+      "Coverage is collected with Node scripts.",
       "",
       "There is no game client.",
       "The analyzer route is dynamic. The coverage pages read committed JSON.",
@@ -147,7 +147,7 @@ const architecture: QuizQuestion[] = [
       "The analyzer has its own label: model or keyword fallback.",
       "",
       "The site does not score the reader.",
-      "The badge is about the data, not the deploy.",
+      "The badge is about the data.",
     ],
   ),
 ];
@@ -179,11 +179,11 @@ const frontend: QuizQuestion[] = [
       "One color for every week of a topic.",
     ],
     1,
-    "Those colors match the four states. Absent cells are clear so a quiet week is not drawn as a blindspot.",
+    "Those colors match the four states. Absent cells are clear so a quiet week stays unlabeled.",
     [
-      "Color is the state, not decoration.",
+      "Color is the state.",
       "",
-      "Truth is not a state on the grid.",
+      "The grid states are coverage labels.",
       "Each topic-week has its own state.",
     ],
   ),
@@ -215,10 +215,10 @@ const frontend: QuizQuestion[] = [
     1,
     "NewsData fills history forward. A 20 week window with 11 collected snapshots shows those 11.",
     [
-      "The filter is the tracked-week list, not the chart library.",
+      "The filter is the tracked-week list.",
       "",
       "All twelve topics stay. Weeks are what get filtered.",
-      "The limit is missing snapshots, not the browser.",
+      "The limit is missing snapshots.",
     ],
   ),
 ];
@@ -238,7 +238,7 @@ const interactions: QuizQuestion[] = [
       "No training runs in the app.",
       "",
       "Ratings are compiled offline.",
-      "The key is not sent to the browser.",
+      "The key stays on the server.",
     ],
   ),
   q(
@@ -254,7 +254,7 @@ const interactions: QuizQuestion[] = [
     [
       "The engine depends on whether a key is configured and whether the call succeeds.",
       "",
-      "Outlet reputation is intentionally not the article score.",
+      "The article score comes from the text.",
       "The result includes the engine.",
     ],
   ),
@@ -267,11 +267,11 @@ const interactions: QuizQuestion[] = [
       "A required citation for the cell.",
     ],
     1,
-    "The cell's state comes from counts. The example titles are not the evidence.",
+    "The cell's state comes from counts.",
     [
-      "The count is totalResults from the news API, not those three titles.",
+      "The count is totalResults from the news API.",
       "",
-      "The model is not used to draw the heatmap.",
+      "The heatmap is drawn from coverage counts.",
       "The state stands without those titles.",
     ],
   ),
@@ -286,10 +286,10 @@ const interactions: QuizQuestion[] = [
     1,
     "A URL must be http or https, and the extracted text has to be long enough. Short or blocked pages fail that step.",
     [
-      "Failure is an error, not a fake score.",
+      "Failure is an error.",
       "",
       "The analyzer does not write coverage cells.",
-      "GDELT is the other coverage pipeline, not the article extractor.",
+      "GDELT is the other coverage pipeline.",
     ],
   ),
 ];
@@ -306,7 +306,7 @@ const coverage: QuizQuestion[] = [
     1,
     "Left and lean-left are grouped as left. Right and lean-right are grouped as right. Center stays its own bucket.",
     [
-      "The model scores article text, not the outlet list.",
+      "The model scores article text.",
       "",
       "The ratings are compiled ahead of time.",
       "Both sides are in the list.",
@@ -325,8 +325,8 @@ const coverage: QuizQuestion[] = [
     [
       "The ratings list stays. The snapshot counts a subset unless you ask for all of them.",
       "",
-      "The cap is the chosen subset and the free-tier query size, not a global index of ten.",
-      "Center is off unless requested, and it is not the reason the default is ten.",
+      "The cap is the chosen subset and the free-tier query size.",
+      "Center is off unless requested. The default of ten comes from the outlet cap.",
     ],
   ),
   q(
@@ -340,17 +340,17 @@ const coverage: QuizQuestion[] = [
     1,
     "Divergence is the absolute gap between the left share and the right share. 100 would mean one side had all of the left-plus-right volume.",
     [
-      "Zero articles is not a perfect split.",
+      "Zero articles leaves the split undefined.",
       "",
       "Absent weeks are a different label.",
-      "Divergence is computed from counts, not from the model.",
+      "Divergence is computed from counts.",
     ],
   ),
   q(
     "Chronic blindspot percent ignores which weeks?",
     [
       "Weeks where the topic was balanced.",
-      "Weeks marked not in top stories, so a quiet topic is not punished for simply not being news.",
+      "Weeks marked not in top stories, so a quiet topic stays unlabeled.",
       "The most recent week only.",
       "Any week with center coverage.",
     ],
@@ -379,7 +379,7 @@ const sources: QuizQuestion[] = [
     [
       "The window can list 20 weeks, but this API does not fill them in one run.",
       "",
-      "The call uses a result count, not the article text.",
+      "The call uses a result count.",
       "The input is written news domains.",
     ],
   ),
@@ -392,7 +392,7 @@ const sources: QuizQuestion[] = [
       "It is not required.",
     ],
     1,
-    "The weekly job refuses to run if that secret is missing, and it expects the key alone, not a whole assignment line.",
+    "The weekly job refuses to run if that secret is missing, and it expects the key alone.",
     [
       "The browser never receives it.",
       "",
@@ -413,7 +413,7 @@ const sources: QuizQuestion[] = [
     [
       "A burst would trip the cap.",
       "",
-      "The job is GitHub Actions, not a page view.",
+      "The job is GitHub Actions.",
       "The archive endpoint is the paid one. This job uses the latest feed.",
     ],
   ),
@@ -485,7 +485,7 @@ const blindspots: QuizQuestion[] = [
       "Left-side would mean the right outlets carried it.",
       "",
       "Balanced is when neither side reaches 65 percent.",
-      "Volume cleared the quiet cutoff, so it is not absent.",
+      "Volume cleared the quiet cutoff, so the week is present.",
     ],
   ),
   q(
@@ -499,7 +499,7 @@ const blindspots: QuizQuestion[] = [
     1,
     "The ratio is the larger side divided by the smaller side. A zero on the smaller side is treated as one so the math does not divide by zero.",
     [
-      "The ratio is a multiple, not a raw count.",
+      "The ratio is a multiple.",
       "",
       "Article lean is on a scale from -6 to 6.",
       "Missing weeks are a separate count.",
@@ -522,7 +522,7 @@ const analyzer: QuizQuestion[] = [
       "Dimension strength is 0 to 10. The lean score is the -6 to 6 meter.",
       "",
       "The result is a number plus a label.",
-      "Subscribers are not an input.",
+      "The inputs are coverage counts.",
     ],
   ),
   q(
@@ -534,12 +534,12 @@ const analyzer: QuizQuestion[] = [
       "Precision, recall, F1, and accuracy.",
     ],
     1,
-    "Those scores say how strong the bias looks on that axis. They are not the left versus right direction.",
+    "Those scores say how strong the bias looks on that axis.",
     [
-      "Those are source fields, not dimensions.",
+      "Those are source fields.",
       "",
       "Those are heatmap states.",
-      "This is not a classifier benchmark.",
+      "This quiz checks the product behavior.",
     ],
   ),
   q(
@@ -556,7 +556,7 @@ const analyzer: QuizQuestion[] = [
       "Charts do not call the model.",
       "",
       "There is no login.",
-      "The lexicon is the fallback, not the only path.",
+      "The lexicon is the fallback.",
     ],
   ),
   q(
@@ -627,7 +627,7 @@ const limits: QuizQuestion[] = [
       "Colors are fixed by state.",
       "",
       "The page reads saved weeks.",
-      "The model is not on the coverage path.",
+      "Coverage uses the news counts.",
     ],
   ),
   q(
@@ -639,7 +639,7 @@ const limits: QuizQuestion[] = [
       "A demo that can fall back to sample coverage data.",
     ],
     1,
-    "The about page says it is not affiliated with Ground News. Voting, donors, and stock trades are a different project.",
+    "The about page names Blindspot Tracker as an independent project. Voting, donors, and stock trades are a different project.",
     [
       "The inspiration is stated, with that independence.",
       "",
@@ -663,7 +663,7 @@ const home: QuizQuestion[] = [
     [
       "Chronic percent is a different ranking. The headline uses the single-side week count.",
       "",
-      "Story volume is the gap study, not the headline.",
+      "Story volume is the gap study.",
       "The pick is computed from the saved weeks.",
     ],
   ),
@@ -680,7 +680,7 @@ const home: QuizQuestion[] = [
     [
       "Left is only one part of the volume.",
       "",
-      "Cells are topic-weeks, not story counts.",
+      "Cells are topic-weeks.",
       "The analyzer does not feed that number.",
     ],
   ),
@@ -695,17 +695,17 @@ const home: QuizQuestion[] = [
     1,
     "There are twelve fixed topics, from Immigration through Religion. Both views use that list.",
     [
-      "They are the same list, not a coincidence.",
+      "They are the same list.",
       "",
-      "The list is compiled with the data, not typed in by a visitor.",
-      "The model is not involved in the coverage files.",
+      "The list is compiled with the data.",
+      "Coverage files store the news counts.",
     ],
   ),
   q(
     "Weeks tracked on the home page means:",
     [
       "Always 52.",
-      "Weeks that actually have a collected snapshot, not empty columns in the window.",
+      "Weeks that actually have a collected snapshot.",
       "Only the current week.",
       "Weeks the visitor has opened.",
     ],
@@ -734,7 +734,7 @@ const heatmap: QuizQuestion[] = [
     [
       "One week leaves a single option.",
       "",
-      "The range is about weeks on the grid, not the analyzer.",
+      "The range is about weeks on the grid.",
       "Center coverage does not decide the buttons.",
     ],
   ),
@@ -749,9 +749,9 @@ const heatmap: QuizQuestion[] = [
     1,
     "Those titles are examples. The cell color still comes from the left and right counts.",
     [
-      "The fetch stores counts, not those three titles.",
+      "The fetch stores counts.",
       "",
-      "The model is not on this page.",
+      "This page uses coverage counts.",
       "Ratings are not edited from a cell.",
     ],
   ),
@@ -803,10 +803,10 @@ const gaps: QuizQuestion[] = [
     1,
     "A finding reads like a multiple: one side covered that category more than the other, with the left and right shares beside the story count.",
     [
-      "Name order is not the ranking.",
+      "The ranking uses the computed scores.",
       "",
-      "Findings come from the category totals, not from article text.",
-      "They are computed for the page, not picked by clicks.",
+      "Findings come from the category totals.",
+      "They are computed for the page.",
     ],
   ),
   q(
@@ -821,8 +821,8 @@ const gaps: QuizQuestion[] = [
     "Blue is left-led. Red is right-led. A longer bar is a more one-sided split.",
     [
       "",
-      "Truth is not what the bar measures.",
-      "Missing weeks are not the bar color.",
+      "The bar measures framing.",
+      "Missing weeks stay off the bar.",
       "The model does not color these bars.",
     ],
   ),
@@ -839,8 +839,8 @@ const gaps: QuizQuestion[] = [
     [
       "Low and balanced sits away from that corner.",
       "",
-      "Absent weeks are not a point on that chart.",
-      "Center-only volume is not the polarization axis.",
+      "Absent weeks stay off that chart.",
+      "The polarization axis uses left and right volume.",
     ],
   ),
   q(
@@ -889,12 +889,12 @@ const meter: QuizQuestion[] = [
       "When the outlet is center.",
     ],
     1,
-    "A score of 2 can already be red on the meter and still be labeled Lean Right. Color and label are not the same rule.",
+    "A score of 2 can already be red on the meter and still be labeled Lean Right. Color and label use different cutoffs.",
     [
       "The labels use about 3. The ink uses about 1.",
       "",
       "Confidence is a separate number.",
-      "The meter is about the article score, not the outlet list.",
+      "The meter is about the article score.",
     ],
   ),
   q(
@@ -906,7 +906,7 @@ const meter: QuizQuestion[] = [
       "Only on the keyword fallback.",
     ],
     1,
-    "Dimension color is how strong that axis is, not which political side it leans.",
+    "Dimension color is how strong that axis is.",
     [
       "A small score stays gray.",
       "",
@@ -925,7 +925,7 @@ const meter: QuizQuestion[] = [
     1,
     "Dimension rows use the same one decimal, written over 10.",
     [
-      "0 to 100 is not this meter.",
+      "This meter uses the -6 to 6 scale.",
       "",
       "The label is a word. The number stays numeric.",
       "Subscribers are not on the meter.",
@@ -945,7 +945,7 @@ const labels: QuizQuestion[] = [
     1,
     "Left starts at -3 and below. Just above that, until about -1, is Lean Left.",
     [
-      "Lean Left is the band between about -1 and -3, not including -3.",
+      "Lean Left is the band between about -1 and -3.",
       "",
       "Center is roughly -1 through +1.",
       "Right is the positive end.",
@@ -999,7 +999,7 @@ const labels: QuizQuestion[] = [
       "Both are computed from that score.",
       "",
       "The article score does not look up the outlet.",
-      "Confidence is shown beside the meter, not instead of the score.",
+      "Confidence is shown beside the meter.",
     ],
   ),
 ];
@@ -1016,7 +1016,7 @@ const heuristic: QuizQuestion[] = [
     1,
     "The title is not used. Framing verbs are counted separately and do not pick a side.",
     [
-      "Length is stored, not scored.",
+      "Length is stored.",
       "",
       "Those verbs add a framing dimension. Their lean is neutral.",
       "The title is ignored by this fallback.",
@@ -1026,7 +1026,7 @@ const heuristic: QuizQuestion[] = [
     "Loaded verbs like slammed or blasted are marked as:",
     [
       "Right-leaning word choice.",
-      "Neutral framing, not a left or right term.",
+      "Neutral framing.",
       "Omission.",
       "A source quote.",
     ],
@@ -1048,12 +1048,12 @@ const heuristic: QuizQuestion[] = [
       "Copied from the outlet rating.",
     ],
     1,
-    "That low ceiling is the point. The fallback is a lexicon, not a careful read.",
+    "That low ceiling is the point. The fallback is a lexicon.",
     [
       "It never claims high confidence.",
       "",
       "Confidence is a 0 to 1 number. Dimensions are 0 to 10.",
-      "Outlet ratings are not an input here.",
+      "This step uses the article text.",
     ],
   ),
   q(
@@ -1069,7 +1069,7 @@ const heuristic: QuizQuestion[] = [
     [
       "A single hit does not max the bar.",
       "",
-      "The lean score is the -6 to 6 meter, not this bar.",
+      "The lean score is the -6 to 6 meter.",
       "The fallback does score word choice.",
     ],
   ),
@@ -1089,7 +1089,7 @@ const model: QuizQuestion[] = [
     [
       "The client is provider-agnostic.",
       "",
-      "NewsData is the coverage fetch, not this call.",
+      "NewsData is the coverage fetch.",
       "The key stays on the server.",
     ],
   ),
@@ -1106,8 +1106,8 @@ const model: QuizQuestion[] = [
     [
       "Reputation is explicitly out of bounds.",
       "",
-      "Factual accuracy is not the task.",
-      "Audience size is not an input.",
+      "The task is framing.",
+      "The inputs are the article text and the framing cues.",
     ],
   ),
   q(
@@ -1123,8 +1123,8 @@ const model: QuizQuestion[] = [
     [
       "A fence is unwrapped first.",
       "",
-      "Fences are not a coverage state.",
-      "The browser gets the parsed score, not the raw fence.",
+      "Fences are markup around the score.",
+      "The browser gets the parsed score.",
     ],
   ),
   q(
@@ -1140,7 +1140,7 @@ const model: QuizQuestion[] = [
     [
       "The route fills the row.",
       "",
-      "Empty is 0, not 10.",
+      "Empty is 0.",
       "This is still the model path. The heuristic is the other engine.",
     ],
   ),
@@ -1160,7 +1160,7 @@ const extract: QuizQuestion[] = [
     [
       "There is no screenshot step.",
       "",
-      "NewsData supplies counts, not this page's body.",
+      "NewsData supplies counts.",
       "Paste is the other mode. A URL is fetched.",
     ],
   ),
@@ -1175,10 +1175,10 @@ const extract: QuizQuestion[] = [
     1,
     "The error tells the visitor to paste the text instead. A byline can be empty and the run can still continue.",
     [
-      "Short text is the failure, not long text.",
+      "Short text is the failure.",
       "",
       "A missing byline is allowed.",
-      "Outlet lean is not checked here.",
+      "This check uses the article text.",
     ],
   ),
   q(
@@ -1192,10 +1192,10 @@ const extract: QuizQuestion[] = [
     1,
     "The model or the lexicon sees the cut text. The count still reports how long the article was.",
     [
-      "The cap is 12,000, not 100.",
+      "The cap is 12,000.",
       "",
       "Highlights are a separate list.",
-      "12,000 is the cap, not the measured length.",
+      "12,000 is the cap.",
     ],
   ),
   q(
@@ -1207,7 +1207,7 @@ const extract: QuizQuestion[] = [
       "The dimension list.",
     ],
     1,
-    "The result is marked as pasted text instead of from a URL. Scoring still runs.",
+    "The result is marked as pasted text. Scoring still runs.",
     [
       "Scoring still happens.",
       "",
@@ -1248,8 +1248,8 @@ const errors: QuizQuestion[] = [
     [
       "A failed fetch does not invent a score.",
       "",
-      "404 is not the status used here.",
-      "Redirects are followed. They are not the error you return.",
+      "This case returns a different status.",
+      "Redirects are followed. The error is the final response.",
     ],
   ),
   q(
@@ -1263,10 +1263,10 @@ const errors: QuizQuestion[] = [
     1,
     "The failure is logged on the server. The response is still an analysis.",
     [
-      "The route degrades instead of failing the whole request.",
+      "The route degrades and still returns the rest of the request.",
       "",
       "Coverage data is untouched.",
-      "The provider error is not the score.",
+      "The provider error is reported separately from the score.",
     ],
   ),
   q(
@@ -1302,7 +1302,7 @@ const newsdata: QuizQuestion[] = [
     [
       "Bodies are not what this call stores.",
       "",
-      "AllSides is in the ratings list, not this request.",
+      "AllSides is in the ratings list.",
       "GDELT is the other pipeline.",
     ],
   ),
@@ -1319,8 +1319,8 @@ const newsdata: QuizQuestion[] = [
     [
       "Sending it is what the free tier rejects.",
       "",
-      "The archive is not the default path.",
-      "The model is not in this script.",
+      "The default path is the live fetch.",
+      "This script collects coverage counts.",
     ],
   ),
   q(
@@ -1337,7 +1337,7 @@ const newsdata: QuizQuestion[] = [
       "The free tier is capped.",
       "",
       "The job is weekly, but one run makes many calls.",
-      "Five is the domain group size, not the whole budget.",
+      "Five is the domain group size.",
     ],
   ),
   q(
@@ -1351,10 +1351,10 @@ const newsdata: QuizQuestion[] = [
     1,
     "Those fixes are remembered so the next query uses the corrected domain.",
     [
-      "A bad domain is not given a lean.",
+      "A bad domain is skipped.",
       "",
       "The topic stays. Only that domain changes.",
-      "The correction is saved, not repeated blindly.",
+      "The correction is saved.",
     ],
   ),
 ];
@@ -1425,7 +1425,7 @@ const edges: QuizQuestion[] = [
       "The tie is defined.",
       "",
       "100 would mean one side had everything.",
-      "The multiple is not the article meter.",
+      "The multiple is a coverage ratio.",
     ],
   ),
 ];
@@ -1457,12 +1457,12 @@ const job: QuizQuestion[] = [
       "More than 11 weeks already exist.",
     ],
     1,
-    "The value should be the key alone, not a full assignment line.",
+    "The value should be the key alone.",
     [
-      "Length is not the check.",
+      "The check is the key shape.",
       "",
-      "The check is shape, not a brand prefix.",
-      "Existing weeks are not a reason to abort.",
+      "The check is shape.",
+      "Existing weeks can stay.",
     ],
   ),
   q(
@@ -1496,7 +1496,7 @@ const job: QuizQuestion[] = [
       "There is no pull request step.",
       "",
       "Unchanged data leaves the site as it was.",
-      "The key is not rotated by the job.",
+      "The job reuses the stored key.",
     ],
   ),
 ];
@@ -1513,10 +1513,10 @@ const weeks: QuizQuestion[] = [
     1,
     "The label on the site can show that Monday-to-Sunday range in plain dates.",
     [
-      "W40 is a week number, not a day of the year.",
+      "W40 is a week number.",
       "",
-      "It is a calendar week, not a rolling 40 day span.",
-      "Quarters are not the unit.",
+      "It is a calendar week.",
+      "The unit is the week.",
     ],
   ),
   q(
@@ -1530,10 +1530,10 @@ const weeks: QuizQuestion[] = [
     1,
     "Older weeks stay only if a previous run saved them. Weeks outside the visible window are dropped from the store.",
     [
-      "The target week is the calendar week, not the quietest one.",
+      "The target week is the calendar week.",
       "",
       "Week 1 is just the oldest slot in the window.",
-      "Outlets are columns inside the week, not separate files per site.",
+      "Outlets are columns inside the week.",
     ],
   ),
   q(
@@ -1550,7 +1550,7 @@ const weeks: QuizQuestion[] = [
       "They differ on purpose while history is still growing.",
       "",
       "Both numbers are about coverage weeks.",
-      "They are not the two political sides.",
+      "They are coverage categories.",
     ],
   ),
   q(
@@ -1584,7 +1584,7 @@ const ratings: QuizQuestion[] = [
     1,
     "If a monitor has no rating, it is skipped. If none of the three rated it, the outlet's own stored lean is used.",
     [
-      "The scale is a small integer, not 0 to 100.",
+      "The scale is a small integer.",
       "",
       "The model does not rate domains.",
       "Visitors cannot edit the list.",
@@ -1620,8 +1620,8 @@ const ratings: QuizQuestion[] = [
     [
       "The list is a chosen subset.",
       "",
-      "Columns are weeks, not outlets.",
-      "The consensus uses three monitors, not a ten-outlet cap.",
+      "Columns are weeks.",
+      "The consensus uses three monitors.",
     ],
   ),
   q(
@@ -1658,7 +1658,7 @@ const spans: QuizQuestion[] = [
       "A paraphrase will not match, so it is dropped.",
       "",
       "Outlet lean does not gate highlights.",
-      "Length is not the rule.",
+      "The rule is the week label.",
     ],
   ),
   q(
@@ -1675,7 +1675,7 @@ const spans: QuizQuestion[] = [
       "Those are source fields.",
       "",
       "Those are heatmap states.",
-      "Those are data modes, not phrase types.",
+      "Those are data modes.",
     ],
   ),
   q(
@@ -1729,7 +1729,7 @@ const traps: QuizQuestion[] = [
       "Sample numbers are not empirical results.",
       "",
       "Live mode names the provider.",
-      "The project is not a Ground News export.",
+      "The project is an independent tracker.",
     ],
   ),
   q(
@@ -1741,7 +1741,7 @@ const traps: QuizQuestion[] = [
       "The list is computed from the last article you analyzed.",
     ],
     1,
-    "A left-rated outlet can still produce a center article score, because reputation is not supposed to decide the text.",
+    "A left-rated outlet can still produce a center article score, because the score comes from the text.",
     [
       "They use different inputs.",
       "",
@@ -1775,7 +1775,7 @@ const traps: QuizQuestion[] = [
       "Center outlets secretly decide the blindspot.",
     ],
     1,
-    "The rule is fixed and symmetric. Center stays out of the split. The gap is still a proxy, not a motive.",
+    "The rule is fixed and symmetric. Center stays out of the split. The gap is still a proxy.",
     [
       "There is no hand clustering.",
       "",
