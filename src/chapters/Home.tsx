@@ -15,7 +15,7 @@ export function Home({
       <p className="lede">
         Nine time series lessons, then nine Unity lessons and nine Godot
         lessons. The game tracks teach the editor, the script, and a playable
-        loop. They are not time series chapters.
+        loop.
       </p>
 
       <Steps

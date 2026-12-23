@@ -2,7 +2,7 @@
 
 A browser course in time series analysis, with separate Unity and Godot tracks. Each time series chapter has a written takeaway, a live simulation, and a short check. Lesson progress and quiz scores stay in the browser (`localStorage`).
 
-The Unity and Godot tracks teach an editor, a script, and a small playable loop. They are not time series chapters.
+The Unity and Godot tracks teach an editor, a script, and a small playable loop.
 
 ## Time series
 
